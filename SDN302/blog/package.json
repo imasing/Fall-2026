@@ -1,0 +1,28 @@
+{
+  "name": "blog",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imasing/nodejs_blog.git"
+  },
+  "keywords": [
+    "blog",
+    "nodejs",
+    "express"
+  ],
+  "author": "DucTL",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/imasing/nodejs_blog/issues"
+  },
+  "homepage": "https://github.com/imasing/nodejs_blog#readme",
+  "description": "",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
