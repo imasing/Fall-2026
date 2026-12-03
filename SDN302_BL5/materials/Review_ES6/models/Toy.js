@@ -16,21 +16,21 @@ class Toy {
     };
 
     getName(){
-        return this.id;
+        return this.name;
     };
 
     getAge(){
-        return this.id;
+        return this.age;
     };
 
     getTags(){
-        return this.id;
+        return this.tags;
     };
 
     setId(newId){
         newId = newId.trim();
         if(newId === ''){
-            throw 'Id can not be empty';
+            throw new Error('Id can not be empty');
         }
         this.id = newId;
     };
@@ -38,17 +38,24 @@ class Toy {
     setName(newName){
         newName = newName.trim();
         if(newName === ''){
-            throw 'Name can not be empty';
+            throw new Error('Name can not be empty');
         }
         this.name = newName;
     };
 
     setAge(newAge){
-        this.age = newAge;
+        const age = Number(newAge);
+        if (!Number.isInteger(age) || age < 0) {
+            throw new Error('Age must be a non-negative integer');
+        }
+        this.age = age;
     };
 
     setTags(newTags){
-        this.tags = newTags;
+        if (!Array.isArray(newTags)) {
+            throw new Error('Tags must be an array');
+        }
+        this.tags = [...newTags];
     };
 
 };

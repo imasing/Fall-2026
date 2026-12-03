@@ -1,51 +1,56 @@
-import toys from '../utils/db.js';
-import readline from 'readline';
+import Toy from '../models/Toy.js';
+import toys, { serverToys } from '../utils/db.js';
 
-// Create interface for input/output
-const rl = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout,
-    prompt: 'Nhập lựa chọn: '
-});
+function service() {
+    const listAllToys = () => [...toys];
 
+    const addToy = (name, age, tags) => {
+        const normalizedName = name.trim();
+        const normalizedAge = Number(age);
+        const normalizedTags = tags
+            .split(',')
+            .map(tag => tag.trim())
+            .filter(Boolean);
 
-function service(){
-
-    function listAllToys(){
-        if (toys.length === 0) {
-            console.log("Không có đồ chơi nào!");
-            return;
+        if (!normalizedName) {
+            throw new Error('Tên đồ chơi không được để trống.');
+        }
+        if (age.trim() === '' || !Number.isInteger(normalizedAge) || normalizedAge < 0) {
+            throw new Error('Độ tuổi phải là số nguyên không âm.');
         }
 
-        console.log('Danh sách đồ chơi:');
-        toys.forEach((toy) => {
-            console.log(
-                `- ${toy.name} (ID: ${toy.id}) - Trẻ ${toy.age}+ - Tags: ${toy.tags.join(", ")}`
-            );
+        const nextId = toys.reduce((maxId, toy) => Math.max(maxId, Number(toy.id) || 0), 0) + 1;
+        const toy = new Toy(nextId, normalizedName, normalizedAge, normalizedTags);
+        toys.push(toy);
+        return toy;
+    };
+
+    const searchToys = keyword => {
+        const normalizedKeyword = keyword.trim().toLocaleLowerCase();
+        if (!normalizedKeyword) return [...toys];
+
+        return toys.filter(({ name, tags }) =>
+            name.toLocaleLowerCase().includes(normalizedKeyword) ||
+            tags.some(tag => tag.toLocaleLowerCase().includes(normalizedKeyword))
+        );
+    };
+
+    const loadToysFromServer = async () => {
+        const serverResults = await new Promise(resolve => {
+            setTimeout(() => resolve(serverToys), 800);
         });
+
+        const addedToys = serverResults.map(({ name, age, tags }) => {
+            const nextId = toys.reduce((maxId, toy) => Math.max(maxId, Number(toy.id) || 0), 0) + 1;
+            const toy = new Toy(nextId, name, age, [...tags]);
+            toys.push(toy);
+            return toy;
+        });
+
+        return addedToys;
     };
 
-    function addToy(){
-         newName = '';
-         age = 0;
-         tags = [];
-
-        rl.question('Tên đồ chơi: ', (newToyName) => {newName = newToyName});
-        rl.question('Độ tuổi: ', (newToyAge) => {age = newToyAge});
-        rl.question('Tags (phân cách bằng dấu phẩy): ', (newTags) => {tags = newTags});
-
-        const lastId = toys.sort((a, b) => a -b);
-
-
-    }
-
-
-    return {
-        listAllToys
-    };
-};
+    return { listAllToys, addToy, searchToys, loadToysFromServer };
+}
 
 export default service;
-
-
-
