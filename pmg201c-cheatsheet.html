@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMG201c Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: dense, calm, exam-ready
+   IDEA a laminated reference card a PM keeps in the binder: ruled boxes, one yellow marker
+   PICTURE the worked CPM network, nodes with ES|D|EF / LS|Slack|LF, critical path in safety yellow
+   COLOUR white, black ink, concrete #d8d8d4 planes, safety yellow #ffe600 only on the critical path & key formulas
+   TYPE Hanken Grotesk 800 for heads, 400/500 for text (Vietnamese subset)
+   LAYOUT concrete header band with title + figure full width; below, cheat-sheet columns (CSS columns), stacking to one on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ececea);--mut:light-dark(#55554f,#a8a8a2);--con:light-dark(#d8d8d4,#2a2a28);--card:light-dark(#ffffff,#222221);--rule:light-dark(#c9c9c4,#3b3b38);--y:#ffe600;--yi:#111}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--con)}
+h1{font-size:clamp(32px,4.5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{margin:0 0 20px;color:var(--mut);max-width:70ch}
+.panel{background:var(--card);border:1px solid var(--rule);padding:16px}
+.fighead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:8px}
+.fighead h2{margin:0}
+.cp{font-weight:700}
+.cp mark{background:var(--y);color:var(--yi);padding:0 6px}
+.fig{position:relative;min-height:330px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:520px){.fig{min-height:560px}}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:13px;fill:var(--ink)}
+.below{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.below{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--rule);padding:5px 6px;text-align:left;vertical-align:top}
+th{font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.crit td{background:color-mix(in srgb,var(--y) 55%,transparent)}
+.legend{display:grid;grid-template-columns:repeat(3,auto);width:max-content;border:2px solid var(--ink);font-size:14px;margin:6px 0 10px}
+.legend span{padding:3px 10px;border:1px solid var(--rule);text-align:center}
+.legend .nm{grid-column:1/4;font-weight:700}
+nav.scroll{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 10px;font-weight:500;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--con);outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+.cols{columns:340px 3;column-gap:20px}
+section{break-inside:avoid;border-top:3px solid var(--ink);padding:10px 0 18px;margin-bottom:8px}
+h2{font-size:22px;line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:16px;margin:14px 0 4px;font-weight:700}
+p{margin:0 0 8px}
+ul,ol{margin:0 0 8px;padding-left:20px}
+li{margin-bottom:3px}
+b{font-weight:700}
+.f{background:var(--y);color:var(--yi);font-weight:700;padding:1px 6px;white-space:nowrap;display:inline-block;margin:2px 0}
+.note{font-size:14px;color:var(--mut)}
+.box{border:1px solid var(--rule);padding:8px 10px;margin:8px 0;font-size:15px}
+.grid2{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:2px;font-size:14px;margin:8px 0}
+.grid2>div{padding:8px;background:var(--con)}
+.grid2 .ax{background:none;font-weight:700;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;padding:4px}
+.grid2 .hot{background:var(--y);color:var(--yi)}
+.grid2 .xl{grid-column:2/4;background:none;text-align:center;font-weight:700;padding:2px}
+.chk li{list-style:none;margin-left:-20px;padding-left:26px;position:relative}
+.chk li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border:2px solid var(--ink)}
+footer{color:var(--mut);font-size:14px}
+@media print{nav.scroll{display:none}header.band{background:none}.band{padding:12px}body{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>PMG201c: cheat sheet ôn thi</h1>
+  <p class="sub">Tóm tắt toàn bộ phần lý thuyết và công thức hay ra thi: rủi ro, stakeholder, đường găng, phân rã công việc, mục tiêu, scope, chi phí, phân công trách nhiệm và format đề thi thực hành. Thuật ngữ giữ tiếng Anh như trong slide; chữ viết tắt ghi theo dạng XX(tên tiếng Anh - nghĩa tiếng Việt) ở lần đầu xuất hiện trong mỗi mục.</p>
+  <div class="panel">
+   <div class="fighead">
+    <h2>Critical Path: ví dụ mẫu</h2>
+    <div class="cp" id="cpline"></div>
+   </div>
+   <div class="fig"><svg id="net" role="img" aria-label="Sơ đồ mạng AON của ví dụ, đường găng tô vàng"></svg></div>
+   <div class="below">
+    <div class="scroll"><table id="cpm"></table></div>
+    <div>
+     <b>Cách đọc một ô (node)</b>
+     <div class="legend"><span>ES</span><span>D</span><span>EF</span><span class="nm">Tên công việc</span><span>LS</span><span>Slack</span><span>LF</span></div>
+     <p class="note">ES(Early Start - Thời điểm bắt đầu sớm nhất), D(Duration - Thời lượng), EF(Early Finish - Thời điểm kết thúc sớm nhất), LS(Late Start - Thời điểm bắt đầu muộn nhất), LF(Late Finish - Thời điểm kết thúc muộn nhất), Pred(Predecessor - Việc đi trước). Slack: số ngày có thể trễ mà không làm trễ dự án.</p>
+     <p class="note">Ví dụ do mình tự đặt (dự án làm app nhỏ, đơn vị: ngày). Bảng và hình được tính tự động từ cột D và Pred.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Mục lục">
+ <a href="#nen-tang">Nền tảng</a><a href="#scope">Scope &amp; mục tiêu</a><a href="#wbs">Phân rã công việc</a><a href="#lich">Lịch trình &amp; đường găng</a><a href="#evm">Chi phí &amp; giá trị thu được</a><a href="#rui-ro">Rủi ro</a><a href="#stakeholder">Stakeholder</a><a href="#khac">Nhân sự, giao tiếp, mua sắm</a><a href="#de-mo">Format đề thi</a>
+</nav>
+
+<main class="band"><div class="wrap cols">
+
+<section id="nen-tang">
+ <h2>Nền tảng</h2>
+ <p><b>Project</b> là công việc <b>tạm thời</b> (có bắt đầu, kết thúc) tạo ra sản phẩm/dịch vụ <b>duy nhất</b>. Khác <b>operations</b> là công việc lặp lại liên tục.</p>
+ <p><b>Triple constraint:</b> Scope, Time, Cost; ở giữa là Quality. Đổi một cạnh thì cạnh khác bị ảnh hưởng.</p>
+ <h3>5 process groups</h3>
+ <p>Initiating → Planning → Executing → Monitoring &amp; Controlling (chạy song song suốt dự án) → Closing.</p>
+ <h3>10 knowledge areas</h3>
+ <p>Integration, Scope, Schedule, Cost, Quality, Resource, Communications, Risk, Procurement, Stakeholder.</p>
+ <h3>Vai trò của IT(Information Technology - Công nghệ thông tin) trong doanh nghiệp</h3>
+ <p>Hỗ trợ vận hành, hỗ trợ ra quyết định, tạo lợi thế cạnh tranh. Dự án IT phải gắn với mục tiêu kinh doanh (business case).</p>
+ <h3>Chọn dự án (business case)</h3>
+ <p><b>NPV(Net Present Value - Giá trị hiện tại ròng)</b>, với CF(Cash Flow - Dòng tiền) năm t và r là lãi suất chiết khấu:<br><span class="f">NPV = Σ CF<sub>t</sub> / (1+r)<sup>t</sup> − đầu tư ban đầu</span> NPV &gt; 0 thì đáng làm; chọn NPV lớn hơn.</p>
+ <p><b>ROI(Return on Investment - Tỷ suất hoàn vốn)</b>: <span class="f">ROI = (Lợi ích − Chi phí) / Chi phí</span></p>
+ <p><b>Payback period</b>: thời gian để lợi ích tích lũy bằng chi phí tích lũy. Càng ngắn càng tốt.</p>
+ <p><b>Project charter</b>: tài liệu chính thức khởi động dự án. Gồm tên dự án, thời gian, PM(Project Manager - Quản lý dự án), mục tiêu, cách tiếp cận, vai trò và chữ ký sponsor.</p>
+</section>
+
+<section id="scope">
+ <h2>Scope, mục tiêu, In/Out scope</h2>
+ <h3>Mục tiêu SMART(Specific, Measurable, Achievable, Relevant, Time-bound - Cụ thể, Đo lường được, Khả thi, Phù hợp, Có thời hạn)</h3>
+ <ul>
+  <li><b>S</b>pecific: cụ thể, rõ ai/cái gì</li>
+  <li><b>M</b>easurable: có con số đo được</li>
+  <li><b>A</b>chievable: khả thi với nguồn lực</li>
+  <li><b>R</b>elevant: phục vụ mục tiêu kinh doanh</li>
+  <li><b>T</b>ime-bound: có hạn chót</li>
+ </ul>
+ <div class="box"><b>Sai:</b> “Làm app bán hàng tốt hơn.”<br><b>Đúng:</b> “Ra mắt app đặt món cho quán trước 30/06, đạt 500 đơn online/tháng trong 3 tháng đầu, ngân sách tối đa 150 triệu.”</div>
+ <h3>Scope statement gồm</h3>
+ <p>Project justification, product description, deliverables, acceptance criteria, <b>in scope</b>, <b>out of scope</b>, assumptions, constraints.</p>
+ <h3>In scope / Out of scope</h3>
+ <p><b>In scope</b>: những gì dự án <b>chắc chắn</b> làm. <b>Out of scope</b>: những gì người ta dễ tưởng là có nhưng <b>không</b> làm. Ví dụ: “Không làm app iOS ở giai đoạn này”, “Không tích hợp ví điện tử”.</p>
+ <p class="note">Mẹo: out of scope giúp chống <b>scope creep</b> (phạm vi phình dần). Mỗi yêu cầu mới phải qua quy trình change control.</p>
+ <h3>Requirements</h3>
+ <p>Chia nhóm: functional (chức năng) và non-functional (hiệu năng, bảo mật, dễ dùng). Video ôn thi khuyên gom khoảng 18–20 yêu cầu thành nhóm rồi đưa vào WBS(Work Breakdown Structure - Cấu trúc phân rã công việc).</p>
+</section>
+
+<section id="wbs">
+ <h2>WBS(Work Breakdown Structure - Cấu trúc phân rã công việc)</h2>
+ <p>Chia nhỏ <b>toàn bộ</b> công việc thành các phần quản lý được, theo dạng cây. Mức thấp nhất là <b>work package</b>, đủ nhỏ để ước lượng thời gian, chi phí và giao người phụ trách.</p>
+ <ul>
+  <li><b>100% rule</b>: WBS chứa 100% công việc của dự án, không thừa, không thiếu. Tổng các nhánh con = nhánh cha.</li>
+  <li>Hướng theo <b>deliverable</b> (danh từ: “Tài liệu thiết kế”), không phải hành động lặt vặt.</li>
+  <li><b>8/80 rule</b>: mỗi work package mất từ 8 đến 80 giờ.</li>
+  <li>Đánh số: 1.0 → 1.1 → 1.1.1.</li>
+  <li><b>WBS dictionary</b>: mô tả chi tiết từng work package (người làm, thời gian, chi phí, tiêu chí nghiệm thu).</li>
+ </ul>
+ <h3>Cách lập</h3>
+ <p>Guidelines (mẫu có sẵn), analogy (dựa vào dự án tương tự), top-down (từ lớn đến nhỏ), bottom-up (gom việc nhỏ lên), mind mapping.</p>
+ <div class="box">1.0 App đặt món<br>&nbsp;1.1 Khởi động (charter, kickoff)<br>&nbsp;1.2 Phân tích (khảo sát, tài liệu yêu cầu)<br>&nbsp;1.3 Thiết kế (UI(User Interface - Giao diện người dùng), database)<br>&nbsp;1.4 Phát triển (app, admin web)<br>&nbsp;1.5 Kiểm thử &amp; triển khai<br>&nbsp;1.6 Kết thúc (bàn giao, bài học kinh nghiệm)</div>
+ <p class="note">Nên có cả nhánh <b>Project management</b> và <b>Closing</b>; nhiều bạn quên nên mất điểm 100% rule.</p>
+</section>
+
+<section id="lich">
+ <h2>Lịch trình &amp; Critical Path</h2>
+ <h3>Dependencies</h3>
+ <p><b>FS</b>(Finish-to-Start - Việc trước kết thúc thì việc sau mới bắt đầu), phổ biến nhất; <b>SS</b>(Start-to-Start - Việc trước bắt đầu thì việc sau mới bắt đầu); <b>FF</b>(Finish-to-Finish - Việc trước kết thúc thì việc sau mới kết thúc); <b>SF</b>(Start-to-Finish - Việc trước bắt đầu thì việc sau mới kết thúc), hiếm. Loại: mandatory (bắt buộc), discretionary (tự chọn), external (phụ thuộc bên ngoài).</p>
+ <p>ES(Early Start - Thời điểm bắt đầu sớm nhất), EF(Early Finish - Thời điểm kết thúc sớm nhất), LS(Late Start - Thời điểm bắt đầu muộn nhất), LF(Late Finish - Thời điểm kết thúc muộn nhất), D(Duration - Thời lượng).</p>
+ <h3>Forward pass (trái sang phải)</h3>
+ <p><span class="f">ES = max(EF các việc trước)</span> việc đầu tiên ES = 0</p>
+ <p><span class="f">EF = ES + D</span></p>
+ <h3>Backward pass (phải sang trái)</h3>
+ <p><span class="f">LF = min(LS các việc sau)</span> việc cuối cùng LF = EF lớn nhất</p>
+ <p><span class="f">LS = LF − D</span></p>
+ <h3>Slack (float)</h3>
+ <p><span class="f">Total slack = LS − ES = LF − EF</span></p>
+ <p><b>Free slack</b> = ES nhỏ nhất của việc sau − EF của việc này (trễ bao nhiêu mà không làm trễ việc ngay sau).</p>
+ <p><b>Critical path</b> là đường <b>dài nhất</b>, mọi việc có slack = 0, quyết định thời gian ngắn nhất để xong dự án. Việc trên đường găng trễ một ngày thì cả dự án trễ một ngày.</p>
+ <p class="note">Nếu slide của lớp bắt đầu từ ngày 1: EF = ES + D − 1, ES việc sau = EF việc trước + 1, LS = LF − D + 1. Slack và đường găng không đổi.</p>
+ <h3>Rút ngắn lịch</h3>
+ <p><b>Crashing</b>: thêm nguồn lực cho việc trên đường găng, tăng chi phí. <b>Fast tracking</b>: làm song song các việc vốn tuần tự, tăng rủi ro.</p>
+ <h3>Ước lượng PERT(Program Evaluation and Review Technique - Kỹ thuật đánh giá và xem xét chương trình), 3 điểm</h3>
+ <p><span class="f">t = (O + 4M + P) / 6</span> <span class="f">σ = (P − O) / 6</span></p>
+ <p class="note">O: lạc quan, M: khả năng cao nhất, P: bi quan. Ví dụ O=2, M=4, P=12 → t = 5 ngày.</p>
+ <p><b>Gantt chart</b>: thanh ngang theo thời gian; milestone là hình thoi (thời lượng 0).</p>
+</section>
+
+<section id="evm">
+ <h2>Chi phí &amp; Earned Value</h2>
+ <p><b>PV</b>(Planned Value - Giá trị kế hoạch): giá trị việc <i>theo kế hoạch</i> phải xong. <b>EV</b>(Earned Value - Giá trị thu được): giá trị việc <i>thực tế</i> đã xong. <b>AC</b>(Actual Cost - Chi phí thực tế): tiền <i>thực tế</i> đã chi. <b>BAC</b>(Budget at Completion - Ngân sách khi hoàn thành): tổng ngân sách.</p>
+ <p>CV(Cost Variance - Chênh lệch chi phí), SV(Schedule Variance - Chênh lệch tiến độ), CPI(Cost Performance Index - Chỉ số hiệu suất chi phí), SPI(Schedule Performance Index - Chỉ số hiệu suất tiến độ):</p>
+ <p><span class="f">CV = EV − AC</span> <span class="f">SV = EV − PV</span></p>
+ <p><span class="f">CPI = EV / AC</span> <span class="f">SPI = EV / PV</span></p>
+ <p>Âm hoặc &lt; 1 là xấu: CV &lt; 0 vượt ngân sách, SV &lt; 0 chậm tiến độ.</p>
+ <p>EAC(Estimate at Completion - Ước tính tổng chi phí khi hoàn thành), ETC(Estimate to Complete - Ước tính chi phí còn lại), VAC(Variance at Completion - Chênh lệch khi hoàn thành):</p>
+ <p><span class="f">EAC = BAC / CPI</span> <span class="f">ETC = EAC − AC</span> <span class="f">VAC = BAC − EAC</span></p>
+ <div class="box"><b>Ví dụ:</b> BAC = 100, PV = 50, EV = 40, AC = 45.<br>CV = −5 (vượt chi), SV = −10 (chậm).<br>CPI = 0,89; SPI = 0,80.<br>EAC = 100 / 0,89 = 112,5; ETC = 67,5; VAC = −12,5.</div>
+ <p class="note">Mẹo nhớ: công thức nào cũng bắt đầu bằng <b>EV</b>. Có “C” thì dùng AC, có “S” thì dùng PV.</p>
+ <h3>Ước lượng chi phí</h3>
+ <p>Analogous (top-down, dựa trên dự án cũ), bottom-up (cộng từ work package), parametric (đơn giá × số lượng). Có thêm <b>contingency reserve</b> cho rủi ro đã biết, <b>management reserve</b> cho rủi ro chưa biết.</p>
+</section>
+
+<section id="rui-ro">
+ <h2>Quản lý rủi ro</h2>
+ <p><b>Risk</b> là sự kiện <b>chưa chắc xảy ra</b>, nếu xảy ra sẽ ảnh hưởng (tốt hoặc xấu) đến mục tiêu. Đã xảy ra rồi thì là <b>issue</b>, không phải risk.</p>
+ <p>Quy trình: Plan → Identify → Qualitative analysis → Quantitative analysis → Plan responses → Implement → Monitor.</p>
+ <p><span class="f">Risk score = Probability × Impact</span> (thang 1–5 hoặc thấp/vừa/cao)</p>
+ <h3>Phản ứng với rủi ro xấu: AMTA(Avoid, Mitigate, Transfer, Accept - Né tránh, Giảm thiểu, Chuyển giao, Chấp nhận)</h3>
+ <ul>
+  <li><b>Avoid</b>: loại bỏ nguyên nhân, đổi kế hoạch. Ví dụ: không dùng công nghệ mới chưa ai trong team biết.</li>
+  <li><b>Mitigate</b>: giảm xác suất hoặc tác động. Ví dụ: test sớm, backup dữ liệu hằng ngày.</li>
+  <li><b>Transfer</b>: chuyển cho bên khác. Ví dụ: mua bảo hiểm, thuê ngoài, hợp đồng fixed-price.</li>
+  <li><b>Accept</b>: chấp nhận. Active thì chuẩn bị contingency plan; passive thì không làm gì.</li>
+ </ul>
+ <p>Thêm <b>Escalate</b>: rủi ro vượt thẩm quyền PM(Project Manager - Quản lý dự án) thì đẩy lên cấp trên.</p>
+ <h3>Rủi ro tốt (opportunity)</h3>
+ <p><b>Exploit</b> (chắc chắn nắm lấy), <b>Enhance</b> (tăng khả năng), <b>Share</b> (hợp tác với bên khác), <b>Accept</b>.</p>
+ <h3>Risk register (các cột)</h3>
+ <p>ID(Identifier - Mã định danh), mô tả, category, root cause, trigger (dấu hiệu sắp xảy ra), probability, impact, score, response, owner, status.</p>
+ <p class="note">Contingency plan: kế hoạch khi rủi ro xảy ra. Fallback plan: kế hoạch dự phòng nếu contingency thất bại. Residual risk: rủi ro còn lại sau response. Secondary risk: rủi ro mới sinh ra từ response.</p>
+ <p><b>Định lượng:</b> EMV(Expected Monetary Value - Giá trị tiền tệ kỳ vọng): <span class="f">EMV = Probability × Impact ($)</span>, dùng với decision tree; Monte Carlo cho mô phỏng.</p>
+</section>
+
+<section id="stakeholder">
+ <h2>Stakeholder</h2>
+ <p><b>Stakeholder</b>: bất kỳ ai ảnh hưởng hoặc bị ảnh hưởng bởi dự án: sponsor, khách hàng, người dùng, team, nhà cung cấp, cơ quan nhà nước, cả người phản đối.</p>
+ <h3>Ma trận Power / Interest</h3>
+ <div class="grid2">
+  <div class="ax">Power ↑</div>
+  <div><b>Keep satisfied</b><br>Power cao, interest thấp. Ví dụ: ban giám đốc, cơ quan thuế.</div>
+  <div class="hot"><b>Manage closely</b><br>Power cao, interest cao. Ví dụ: sponsor, chủ quán.</div>
+  <div class="ax">&nbsp;</div>
+  <div><b>Monitor</b><br>Cả hai thấp. Theo dõi, tốn ít công nhất.</div>
+  <div><b>Keep informed</b><br>Power thấp, interest cao. Ví dụ: nhân viên, người dùng cuối.</div>
+  <div class="xl" style="grid-column:2/4">Interest →</div>
+ </div>
+ <h3>Stakeholder register (các cột)</h3>
+ <p>Tên, vị trí/vai trò, liên hệ, yêu cầu chính, kỳ vọng, power, interest, mức ảnh hưởng, chiến lược quản lý.</p>
+ <h3>Engagement level</h3>
+ <p>Unaware → Resistant → Neutral → Supportive → Leading. Trong engagement matrix đánh <b>C</b>(Current - Hiện tại) và <b>D</b>(Desired - Mong muốn) rồi đề ra hành động để kéo C về D.</p>
+</section>
+
+<section id="khac">
+ <h2>Nhân sự, giao tiếp, chất lượng, mua sắm</h2>
+ <h3>RACI(Responsible, Accountable, Consulted, Informed - Thực hiện, Chịu trách nhiệm cuối cùng, Được hỏi ý kiến, Được thông báo) matrix</h3>
+ <p><b>R</b>esponsible (người làm), <b>A</b>ccountable (người chịu trách nhiệm cuối, <b>chỉ một người</b> mỗi việc), <b>C</b>onsulted (được hỏi ý kiến), <b>I</b>nformed (được thông báo).</p>
+ <h3>Kênh giao tiếp</h3>
+ <p><span class="f">Số kênh = n(n − 1) / 2</span> Ví dụ: 6 người → 15 kênh; thêm 1 người (7) → 21 kênh.</p>
+ <p>Communication plan: ai cần gì, khi nào, bằng kênh gì (email, họp, báo cáo tuần), ai gửi.</p>
+ <h3>Chất lượng</h3>
+ <p><b>Quality assurance</b> (Manage Quality): đảm bảo <i>quy trình</i> đúng. <b>Quality control</b>: kiểm tra <i>sản phẩm</i> đạt chuẩn. Công cụ: Pareto (80/20), fishbone (nguyên nhân–kết quả), control chart, checklist.</p>
+ <h3>Mua sắm (procurement)</h3>
+ <ul>
+  <li><b>Fixed price</b>: giá cố định, rủi ro nằm ở bên bán.</li>
+  <li><b>Cost-reimbursable</b>: trả theo chi phí thực + phí, rủi ro nằm ở bên mua.</li>
+  <li><b>Time &amp; material</b>: trả theo giờ công và vật tư; hợp khi chưa rõ scope.</li>
+ </ul>
+ <p><b>Make-or-buy</b>: tự làm hay thuê ngoài, so sánh chi phí, thời gian và năng lực team.</p>
+</section>
+
+<section id="de-mo">
+ <h2>Format đề PE(Practical Exam - Bài thi thực hành), dạng case study</h2>
+ <p>Đề cho một case doanh nghiệp (ví dụ PE2 Spring 2026: Coi Cafe mở 5 cửa hàng ở miền Trung, 12 tháng, 8,5 tỷ) rồi ra 4 yêu cầu:</p>
+ <ol class="chk">
+  <li><b>Charter (20%)</b>: project name, justification (purpose + reasons), constraints về scope, time, cost và quality. Viết thành đoạn văn, mỗi constraint có con số lấy từ đề.</li>
+  <li><b>Cost items (20%)</b>: ít nhất 5 khoản, mỗi khoản có tên, mô tả, số tiền, cách ước lượng (parametric, bottom-up, analogous, báo giá) và người phụ trách. Tổng phải khớp ngân sách, nên có contingency reserve.</li>
+  <li><b>Risks (30%)</b>: 3 rủi ro riêng cho case đó. Mỗi rủi ro có mô tả, tác động lên scope/quality, time và cost, kèm <b>mitigation</b> (làm trước) và <b>contingency</b> (làm khi đã xảy ra).</li>
+  <li><b>RACI(Responsible, Accountable, Consulted, Informed - Thực hiện, Chịu trách nhiệm cuối cùng, Được hỏi ý kiến, Được thông báo), 30%</b>: ít nhất 3 vai trò và 10 task, mỗi task có đúng một A. Có thêm vài câu mô tả bảng.</li>
+ </ol>
+ <p class="note">Các đề khác có thể hỏi WBS(Work Breakdown Structure - Cấu trúc phân rã công việc), CPM(Critical Path Method - Phương pháp đường găng) hoặc stakeholder, nên vẫn ôn cả những phần còn lại.</p>
+</section>
+
+</div></main>
+
+<footer class="band"><div class="wrap">Tổng hợp theo playlist “Khóa học PMG201c từ A–Z (version Đề Mở)” của FunnyCode – FTES và kiến thức quản lý dự án chuẩn PMBOK(Project Management Body of Knowledge - Bộ kiến thức quản lý dự án). Các ví dụ là minh họa.</div></footer>
+
+<script>
+{
+const acts=[
+ {id:"A",name:"Khảo sát",d:3,p:[],lv:0,row:.5},
+ {id:"B",name:"Thiết kế",d:4,p:["A"],lv:1,row:0},
+ {id:"C",name:"Mua server",d:2,p:["A"],lv:1,row:1},
+ {id:"D",name:"Lập trình",d:5,p:["B"],lv:2,row:0},
+ {id:"E",name:"Cài server",d:3,p:["C"],lv:2,row:1},
+ {id:"F",name:"Kiểm thử",d:2,p:["D","E"],lv:3,row:.5}
+];
+const by=Object.fromEntries(acts.map(a=>[a.id,a]));
+for(const a of acts){a.es=Math.max(0,...a.p.map(i=>by[i].ef));a.ef=a.es+a.d}
+const end=Math.max(...acts.map(a=>a.ef));
+for(const a of [...acts].reverse()){const s=acts.filter(x=>x.p.includes(a.id));a.lf=s.length?Math.min(...s.map(x=>x.ls)):end;a.ls=a.lf-a.d;a.sl=a.ls-a.es}
+const crit=acts.filter(a=>a.sl===0).map(a=>a.id);
+console.assert(end===14&&crit.join("")==="ABDF","CPM example changed");
+document.getElementById("cpline").innerHTML=`Đường găng: <mark>${crit.join(" → ")}</mark> = ${end} ngày`;
+document.getElementById("cpm").innerHTML=`<thead><tr><th>Việc</th><th class="n">D</th><th>Pred</th><th class="n">ES</th><th class="n">EF</th><th class="n">LS</th><th class="n">LF</th><th class="n">Slack</th></tr></thead><tbody>`+
+ acts.map(a=>`<tr class="${a.sl===0?"crit":""}"><td>${a.id} ${a.name}</td><td class="n">${a.d}</td><td>${a.p.join(", ")||"–"}</td><td class="n">${a.es}</td><td class="n">${a.ef}</td><td class="n">${a.ls}</td><td class="n">${a.lf}</td><td class="n">${a.sl}</td></tr>`).join("")+"</tbody>";
+const s=document.getElementById("net");
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,vert=W<520,nw=124,nh=78,m=10;
+ const L=4,pos=a=>{
+  const t=a.lv/(L-1),r=a.row;
+  return vert?{x:m+r*(W-2*m-nw),y:m+t*(H-2*m-nh)}:{x:m+t*(W-2*m-nw),y:m+r*(H-2*m-nh)};
+ };
+ const P=Object.fromEntries(acts.map(a=>[a.id,pos(a)]));
+ let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="context-stroke"/></marker></defs>`;
+ for(const a of acts)for(const pid of a.p){
+  const f=P[pid],t=P[a.id],c=by[pid].sl===0&&a.sl===0;
+  let d;
+  if(vert){const x1=f.x+nw/2,y1=f.y+nh,x2=t.x+nw/2,y2=t.y-2,my=(y1+y2)/2;d=`M${x1},${y1}C${x1},${my} ${x2},${my} ${x2},${y2}`}
+  else{const x1=f.x+nw,y1=f.y+nh/2,x2=t.x-2,y2=t.y+nh/2,mx=(x1+x2)/2;d=`M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2},${y2}`}
+  g+=`<path d="${d}" fill="none" stroke="${c?"var(--ink)":"var(--mut)"}" stroke-width="${c?3:1.5}" ${c?"":'stroke-dasharray="5 4"'} marker-end="url(#ah)"/>`;
+ }
+ for(const a of acts){
+  const {x,y}=P[a.id],c=a.sl===0,w3=nw/3,rh=nh/3,tf=c?'style="fill:#111"':"";
+  g+=`<g><rect x="${x}" y="${y}" width="${nw}" height="${nh}" fill="${c?"var(--y)":"var(--card)"}" stroke="var(--ink)" stroke-width="${c?2.5:1.2}"/>`+
+   `<path d="M${x},${y+rh}H${x+nw}M${x},${y+2*rh}H${x+nw}M${x+w3},${y}V${y+rh}M${x+2*w3},${y}V${y+rh}M${x+w3},${y+2*rh}V${y+nh}M${x+2*w3},${y+2*rh}V${y+nh}" stroke="var(--ink)" stroke-opacity=".5" fill="none"/>`+
+   [[a.es,0,0],[a.d,1,0],[a.ef,2,0],[a.ls,0,2],[a.sl,1,2],[a.lf,2,2]].map(([v,i,j])=>`<text ${tf} x="${x+w3*i+w3/2}" y="${y+rh*j+rh/2+5}" text-anchor="middle">${v}</text>`).join("")+
+   `<text ${tf} x="${x+nw/2}" y="${y+rh*1.5+5}" text-anchor="middle" font-weight="700">${a.id} · ${a.name}</text></g>`;
+ }
+ s.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
