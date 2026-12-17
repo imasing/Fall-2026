@@ -220,15 +220,55 @@ app.get('/api/students/:studentId/attendances', async (req, res) => {
             return res.status(400).json({error: `Invalid studentId: ${studentIdParams}`});
         }
 
-        const studentData = await Student.findById(studentIdParams);
+        const studentData = await Attendance.find({studentId: studentIdParams}).populate('studentId').populate('classId');
 
-        if(!studentData){
+        if(studentData.length === 0){
             return res.status(404).json({error: `Studnet with id = ${studentIdParams} not found`});
         }
 
+        const result = await Promise.all(studentData.map(async (s) => {
+
+            const subject = await Subject.findById(s.classId.subjectId);
+
+            const format = {
+                id: s._id,
+                className: s.classId.className,
+                subjectName: subject.name,
+                date: s.date,
+                status: s.status
+            }
+
+            return format;
+        }));
+
+        return res.status(200).json(result);
         
     } catch(err){
         return res.status(500).json(err);
+    }
+});
+
+
+//q4
+app.post('api/classes/:classId/attendances', async (req, res) => {
+    try {
+        const classIdParams = req.params.classId;
+        const { date, records } = req.body;
+
+        if(!mongoose.isValidObjectId(classIdParams)){
+            return res.status(400).json({message: `Invalid classId: ${classIdParams}`});
+        }
+
+        const classData = await Class.findById(classIdParams).populate('enrollments.studentId');
+
+        if(!classData){
+            return res.status(404).json({message: `Class with id '${classIdParams} is not found'`});
+        }
+
+
+
+    } catch (error) {
+        return res.status(500).json(error);  
     }
 });
 
