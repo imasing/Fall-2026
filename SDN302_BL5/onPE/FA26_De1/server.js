@@ -189,12 +189,11 @@ app.get('/api/classes/workload-summary', async (req, res) => {
 
         const result = await Promise.all(classData.map(async (c) => {
             const enrollments = c.enrollments.filter((e) => e.status === 'enrolled');
-
-            let test = await Class.find();
-            test = test.map(c => c.enrollments.status === 'enrolled');
-            // const test = await Class.find().map((c) => c.enrollments.filter((e) => e.status === 'enrolled'));
-
             const enrolledCount = enrollments.length;
+
+            const totalEnrolled = await Class.find({ lecturerName: lecturerQuery, 'enrollments.status': 'enrolled' });
+            let totalEnrolledCount = totalEnrolled.map(e => e.enrollments.filter(e => e.status === 'enrolled').length);
+            totalEnrolledCount = totalEnrolledCount.reduce((sum, n) => sum + n, 0);
 
             const totalClasses = classData.length;
 
@@ -204,7 +203,7 @@ app.get('/api/classes/workload-summary', async (req, res) => {
                 lecturerName: c.lecturerName,
                 totalClasses: totalClasses,
                 totalCredits: totalCredits,
-                totalEnrolledStudents: enrolledCount,
+                totalEnrolledStudents: totalEnrolledCount,
                 classes: [
                     {
                         className: c.className,
@@ -216,10 +215,55 @@ app.get('/api/classes/workload-summary', async (req, res) => {
                 ]
             }
 
-            return res.status(200).json(test);
+            return format;
 
         }));
 
+        return res.status(200).json(result);
+    } catch (error) {
+        return res.status(500).json(error);
+    }
+});
+
+
+//q3
+//"65aa00000000000000000001"*
+app.get('/api/subjects/:subjectId/curriculum', async (req, res) => {
+    try {
+
+        const subjectIdParams = req.params.subjectId;
+
+        if (!mongoose.isValidObjectId(subjectIdParams)) {
+            return res.status(400).json({ error: `Invalid subjectId: ${subjectIdParams}` });
+        };
+
+        const subjectData = await Subject.findById(subjectIdParams);
+
+        if (!subjectData) {
+            return res.status(404).json({ error: `Subject with id = ${subjectIdParams} not found` });
+        };
+
+        const classData = await Class.find({ subjectId: subjectIdParams });
+        const classes = classData.map((c) => {
+            const enrolledCount = c.enrollments.filter((e) => e.status === 'enrolled').length;
+            const droppedCount = c.enrollments.filter((e) => e.status === 'dropped').length;
+            return {
+                className: c.className,
+                lecturerName: c.lecturerName,
+                status: c.status,
+                enrolledCount: enrolledCount,
+                droppedCount: droppedCount
+            }
+        });
+
+        const result = {
+            id: subjectData._id,
+            code: subjectData.code,
+            name: subjectData.name,
+            credits: subjectData.credits,
+            status: subjectData.status,
+            classes: classes
+        };
         return res.status(200).json(result);
     } catch (error) {
         return res.status(500).json(error);
