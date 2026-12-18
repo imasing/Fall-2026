@@ -127,6 +127,13 @@ app.get('/', async (req, res) => {
 
 app.use(express.json());
 
+
+//test 
+app.get('/api/students/', async (req, res) => {
+
+});
+
+
 //Q1
 app.get('/api/classes/:classId/students', async (req, res) => {
     try {
